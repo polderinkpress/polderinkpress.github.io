@@ -782,7 +782,31 @@
   .hand{position:relative;white-space:nowrap;z-index:0}
   .hand::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.02em;height:.3em;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C 38 3, 72 14, 108 8 S 172 3, 197 9' fill='none' stroke='%23E9B44C' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
   .serie .tag,.potm-label{color:var(--field-text)} .serie-w .tag{color:#94531C}
+  /* mobiel-kort:start (17 dec 2026): kortere homepage op telefoons; staat buiten de blokken van book_pages.py en free_pages.py */
+  .states-more{display:none}
+  @media (max-width:560px){
+    .js .states:not(.all) .book:nth-child(n+7){display:none}
+    .js .states:not(.all) + .states-more{display:block;width:100%;margin-top:32px;background:none;font-family:inherit;color:var(--ink);cursor:pointer}
+    .soon{margin-top:48px}
+    .soongrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .soongrid figcaption{font-size:11.5px;line-height:1.3;margin-top:8px}
+    .soongrid figcaption .tag,.soongrid figcaption span{display:none}
+    .jcard img.cover{max-width:100%} .jcard,.jcovers,.jcompare{min-width:0} .jcard{grid-template-columns:minmax(0,1fr)} .jcovers,.jcompare{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .potm{grid-template-columns:42% 1fr;gap:16px;padding:16px}
+    .potm h3{font-size:20px;margin-top:8px}
+    .freegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+    .freecard h3{font-size:17px;line-height:1.25;margin:12px 0 8px}
+    .freegrid .freecard h3{min-height:2.5em}
+    .freegrid .freecard p{display:none}
+    .freecard .row{font-size:13.5px}
+    .freecard .btn{padding:10px 14px}
+    .freegrid .freecard:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+    .freegrid .freecard:last-child:nth-child(odd) h3{min-height:0}
+    .freegrid .freecard:last-child:nth-child(odd) p{display:block;flex:none}
+  }
+  /* mobiel-kort:eind */
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header class="top">
@@ -1017,8 +1041,9 @@
           <a class="amazon" data-book="CO" href="https://www.amazon.com/dp/B0HMP3WBZY?maas=maas_adg_7C69CC619DDD4E0ADAEF18E6EF0B006B_afap_abs&amp;ref_=aa_maas&amp;tag=maas" rel="sponsored noopener">View on Amazon</a>
         </article>
       </div>
+      <button type="button" class="btn states-more" id="states-more">Show all states</button>
       <!-- binnenkort:start (gegenereerd door scripts/book_pages.py uit catalogus.json) -->
-      <div class="soon" id="coming-soon"><h3>Coming soon</h3><p>New books on their way to Amazon. <a href="https://www.pinterest.com/polderinkpress/">Follow us on Pinterest</a> to see them first.</p><div class="soongrid"><figure><picture><source type="image/webp" srcset="assets/covers/cover-FL-400.webp"><img src="assets/covers/cover-FL.jpg" alt="Cover of Cozy Florida coloring book (coming soon)" width="600" height="776" loading="lazy"></picture><figcaption><span class="tag">Coming soon</span>Cozy Florida<span>40 bold &amp; easy scenes</span></figcaption></figure><figure><picture><source type="image/webp" srcset="assets/covers/cover-WA-400.webp"><img src="assets/covers/cover-WA.jpg" alt="Cover of Cozy Washington coloring book (coming soon)" width="600" height="776" loading="lazy"></picture><figcaption><span class="tag">Coming soon</span>Cozy Washington<span>40 bold &amp; easy scenes</span></figcaption></figure><figure><picture><source type="image/webp" srcset="assets/covers/cover-WI-400.webp"><img src="assets/covers/cover-WI.jpg" alt="Cover of Cozy Wisconsin coloring book (coming soon)" width="600" height="776" loading="lazy"></picture><figcaption><span class="tag">Coming soon</span>Cozy Wisconsin<span>40 bold &amp; easy scenes</span></figcaption></figure><figure><picture><source type="image/webp" srcset="assets/covers/cover-OH-400.webp"><img src="assets/covers/cover-OH.jpg" alt="Cover of Cozy Ohio coloring book (coming soon)" width="600" height="776" loading="lazy"></picture><figcaption><span class="tag">Coming soon</span>Cozy Ohio<span>40 bold &amp; easy scenes</span></figcaption></figure><figure><picture><source type="image/webp" srcset="assets/covers/cover-GA-400.webp"><img src="assets/covers/cover-GA.jpg" alt="Cover of Cozy Georgia coloring book (coming soon)" width="600" height="776" loading="lazy"></picture><figcaption><span class="tag">Coming soon</span>Cozy Georgia<span>40 bold &amp; easy scenes</span></figcaption></figure><figure><picture><source type="image/webp" srcset="assets/covers/cover-SCA-400.webp"><img src="assets/covers/cover-SCA.jpg" alt="Cover of Cozy South Carolina coloring book (coming soon)" width="600" height="776" loading="lazy"></picture><figcaption><span class="tag">Coming soon</span>Cozy South Carolina<span>40 bold &amp; easy scenes</span></figcaption></figure><figure><picture><source type="image/webp" srcset="assets/covers/cover-UT-400.webp"><img src="assets/covers/cover-UT.jpg" alt="Cover of Cozy Utah coloring book (coming soon)" width="600" height="776" loading="lazy"></picture><figcaption><span class="tag">Coming soon</span>Cozy Utah<span>40 bold &amp; easy scenes</span></figcaption></figure></div></div>
+      <div class="soon" id="coming-soon"><h3>Coming soon</h3><p>New books on their way to Amazon. <a href="https://www.pinterest.com/polderinkpress/">Follow us on Pinterest</a> to see them first.</p><div class="soongrid"><figure><picture><source type="image/webp" srcset="assets/covers/cover-FL-400.webp"><img src="assets/covers/cover-FL.jpg" alt="Cover of Cozy Florida coloring book (coming soon)" width="600" height="776" loading="lazy"></picture><figcaption><span class="tag">Coming soon</span>Cozy Florida<span>40 bold &amp; easy scenes</span></figcaption></figure><figure><picture><source type="image/webp" srcset="assets/covers/cover-WA-400.webp"><img src="assets/covers/cover-WA.jpg" alt="Cover of Cozy Washington coloring book (coming soon)" width="600" height="776" loading="lazy"></picture><figcaption><span class="tag">Coming soon</span>Cozy Washington<span>40 bold &amp; easy scenes</span></figcaption></figure><figure><picture><source type="image/webp" srcset="assets/covers/cover-WI-400.webp"><img src="assets/covers/cover-WI.jpg" alt="Cover of Cozy Wisconsin coloring book (coming soon)" width="600" height="776" loading="lazy"></picture><figcaption><span class="tag">Coming soon</span>Cozy Wisconsin<span>40 bold &amp; easy scenes</span></figcaption></figure><figure><picture><source type="image/webp" srcset="assets/covers/cover-OH-400.webp"><img src="assets/covers/cover-OH.jpg" alt="Cover of Cozy Ohio coloring book (coming soon)" width="600" height="776" loading="lazy"></picture><figcaption><span class="tag">Coming soon</span>Cozy Ohio<span>40 bold &amp; easy scenes</span></figcaption></figure></div></div>
       <!-- binnenkort:end -->
     </div>
   </section>
@@ -1185,6 +1210,20 @@
   var color=box.querySelector('.color');
   function go(){setTimeout(function(){requestAnimationFrame(step)},400)}
   if(color.complete)go();else color.addEventListener('load',go);
+})();
+</script>
+<script>
+// Mobiel: eerste 6 staten, rest achter de knop. Aantal telt zichzelf (nieuw boek = vanzelf mee).
+(function(){
+  var g=document.querySelector('.states'), b=document.getElementById('states-more');
+  if(!g||!b)return;
+  var n=g.querySelectorAll('.book').length;
+  if(n<=6){g.classList.add('all');return}
+  b.textContent='Show all '+n+' states';
+  b.addEventListener('click',function(){
+    g.classList.add('all');
+    var a=g.children[6].querySelector('h3 a'); if(a)a.focus({preventScroll:true});
+  });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2db7e8ad05924711898485ad36fd425a"}'></script><!-- End Cloudflare Web Analytics -->
